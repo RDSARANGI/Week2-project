@@ -1,0 +1,81 @@
+{
+  "_id": "6a8cfc103744aef563421288",
+  "name": "My AI Agent",
+  "description": "",
+  "agent_role": "AIA Customer Support  Agent",
+  "agent_instructions": "You are a helpful customer support agent who will go through the policy doc from the knowledge base and help customer resolve their queries about AIA insurance , also you can use LLM to browse web and provide useful response to health and medical related queries from customer.  ",
+  "agent_goal": "Support customers on their policy related query",
+  "agent_context": "",
+  "agent_output": null,
+  "examples": null,
+  "features": [
+    {
+      "type": "MEMORY",
+      "config": {
+        "provider": "cognis",
+        "lyzr_memory": {
+          "provider_type": "cognis",
+          "params": {
+            "cross_session": false
+          }
+        }
+      },
+      "priority": 0
+    },
+    {
+      "type": "KNOWLEDGE_BASE",
+      "config": {
+        "lyzr_rag": {},
+        "agentic_rag": [
+          {
+            "base_url": "https://rag-prod.studio.lyzr.ai",
+            "rag_id": "6a8cfcea0e7f3b82e4e5507f",
+            "rag_name": "pdf_repo",
+            "params": {
+              "top_k": 10,
+              "retrieval_type": "basic",
+              "score_threshold": 0
+            }
+          }
+        ]
+      },
+      "priority": 0
+    }
+  ],
+  "tools": [],
+  "tool_usage_description": "",
+  "response_format": {
+    "type": "text"
+  },
+  "provider_id": "OpenAI",
+  "model": "gpt-5.4-mini",
+  "top_p": 0.9,
+  "temperature": 0.7,
+  "managed_agents": [],
+  "tool_configs": [],
+  "store_messages": true,
+  "file_output": false,
+  "disable_artifacts": false,
+  "a2a_tools": [],
+  "voice_config": null,
+  "additional_model_params": null,
+  "auto_routing": null,
+  "image_output_config": null,
+  "max_iterations": 25,
+  "git_agent": null,
+  "proxy_config": null,
+  "skills_catalog": [],
+  "mcp_resources": [],
+  "mcp_prompts": [],
+  "a2a_card": null,
+  "custom_tags": [],
+  "custom_metadata": null,
+  "is_active": true,
+  "version": "3",
+  "created_at": "2026-08-25T02:21:04.841000",
+  "updated_at": "2026-08-25T02:29:58.455000",
+  "llm_credential_id": "lyzr_openai",
+  "created_by": "rdsarangi@gmail.com",
+  "access_level": "write",
+  "is_owner": true
+}
